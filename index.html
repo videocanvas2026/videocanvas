@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧱</text></svg>">
+    <title>VisualCanvas</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('video').forEach(video => {
+      video.setAttribute('controls', ''); // 显示控件
+      video.setAttribute('muted', '');    // 静音
+      // 如果你想取消 autoplay 或 loop，可以加：
+    //   video.removeAttribute('autoplay');
+    //   video.removeAttribute('loop');
+    });
+  });
+</script>
+     <div class="page-warpper">
+    <div id="mobile-warning">
+        For the best experience, it's better to use a desktop computer to view this website.
+        <br>
+        <button onclick="dismissWarning()">Continue</button>
+    </div>
+    
+    <div class="sidebar">
+        <h2 class="sidebar-title">VideoCanvas</h2>
+        
+            <ul>
+                <li><a href="#teaser" class="nav-link"><i class="fas fa-video"></i> <span style="font-size: 14px;">Teaser Video </span></a></li>
+                <li><a href="#showcases-patch" class="nav-link"><i class="fas fa-video"></i><span style="font-size: 14px;">AnyP2V Results</span> </a></li>
+                <li><a href="#showcases-image" class="nav-link"><i class="fas fa-video"></i><span style="font-size: 14px;">AnyI2V Results</span> </a></li>
+                <li><a href="#showcases-video" class="nav-link"><i class="fas fa-video"></i><span style="font-size: 14px;">AnyV2V Results</span> </a></li>
+                <li><a href="#compare" class="nav-link"><i class="fas fa-trophy"></i><span style="font-size: 14px;">Comparisons</span></a></li>
+                <!-- <li><a href="#ablations" class="nav-link"><i class="fas fa-comments"></i><span style="font-size: 14px;">Ablations & Limitations</span></a></li>
+                <li><a href="#contact-us" class="nav-link"><i class="fas fa-envelope"></i><span style="font-size: 14px;">Contact Us</span></a></li> -->
+            </ul>
+        
+    </div>
+    <div class="content">
+        <div id="paper-info" class="paper-info">
+            <h1><strong>VideoCanvas</strong>: Unified Video Completion from Arbitrary Spatiotemporal Patches 
+                <br>
+                via In-Context Conditioning
+            </h1>
+            <h2 style="color: gray; font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', sans-serif; font-size: 2em;">
+            Anonymous Submission
+            </h2>
+            <h2>Please stay tuned for all video loading...</h2>
+           
+        
+        <section id="teaser" class="gallery-section">
+            <h2>Teaser Video </h2>
+
+            <div class="video-container-standalone">
+                <video controls muted>
+                    <source src="assets_new/Video/teaser.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>Hover on the video to see corresponding text prompts</h3>
+            
+            <div class="new-gallery-row">
+
+            <!-- Case A -->
+            <section class="case">
+                <div class="case-head">
+                <div class="case-title">Condition</div>
+                <div class="case-title">Generated Video</div>
+                </div>
+
+                <div class="case-body">
+                <!-- 左：四图等分，总高度=右视频高度 -->
+                <div class="stack4">
+                    <div class="slot slot--side">
+                    <div class="label">Frame 0</div>
+                    <div class="imgbox"><img src="assets_new/teaser/1.png" alt="Frame 0"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 40</div>
+                    <div class="imgbox"><img src="assets_new/teaser/2.png" alt="Frame 40"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 80</div>
+                    <div class="imgbox"><img src="assets_new/teaser/3.png" alt="Frame 80"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 156</div>
+                    <div class="imgbox"><img src="assets_new/teaser/4.png" alt="Frame 156"></div>
+                    </div>
+                </div>
+
+                <!-- 右：视频（决定整行高度） -->
+                    <div class="video-frame">
+                    <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                        <source src="assets_new/teaser/A.mp4" type="video/mp4">
+                    </video>
+                    <div class="prompt-overlay">A blue airplane roars at high speed over the vast ocean, slices between towering ice glaciers, hurtles through a narrow canyon with cliffs on both sides, and finally streaks into the heart of a bustling city filled with skyscrapers.</div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Case B（同结构，换资源即可） -->
+            <section class="case">
+                <div class="case-head">
+                <div class="case-title">Condition</div>
+                <div class="case-title">Generated Video</div>
+                </div>
+
+                <div class="case-body">
+                <div class="stack4">
+                    <div class="slot slot--side">
+                    <div class="label">Frame 0</div>
+                    <div class="imgbox"><img src="assets_new/teaser/1.png" alt="Frame 0"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 52</div>
+                    <div class="imgbox"><img src="assets_new/teaser/2.png" alt="Frame 40"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 104</div>
+                    <div class="imgbox"><img src="assets_new/teaser/3.png" alt="Frame 80"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 156</div>
+                    <div class="imgbox"><img src="assets_new/teaser/4.png" alt="Frame 156"></div>
+                    </div>
+                </div>
+
+                    <div class="video-frame">
+                    <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                        <source src="assets_new/teaser/B.mp4" type="video/mp4">
+                    </video>
+                    <div class="prompt-overlay">A blue airplane roars at high speed over the vast ocean, slices between towering ice glaciers, hurtles through a narrow canyon with cliffs on both sides, and finally streaks into the heart of a bustling city filled with skyscrapers.</div>
+                    </div>
+                </div>
+            </section>
+
+            </div>
+
+            <br>
+            <br>
+            <div class="new-gallery-row">
+
+            <!-- Case A -->
+            <section class="case">
+                <div class="case-head">
+                <div class="case-title">Condition</div>
+                <div class="case-title">Generated Video</div>
+                </div>
+
+                <div class="case-body">
+                <!-- 左：四图等分，总高度=右视频高度 -->
+                <div class="stack4">
+                    <div class="slot slot--side">
+                    <div class="label">Frame 20</div>
+                    <div class="imgbox"><img src="assets_new/teaser/1.png" alt="Frame 0"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 60</div>
+                    <div class="imgbox"><img src="assets_new/teaser/2.png" alt="Frame 40"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 120</div>
+                    <div class="imgbox"><img src="assets_new/teaser/3.png" alt="Frame 80"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 156</div>
+                    <div class="imgbox"><img src="assets_new/teaser/4.png" alt="Frame 156"></div>
+                    </div>
+                </div>
+
+                <!-- 右：视频（决定整行高度） -->
+                    <div class="video-frame">
+                    <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                        <source src="assets_new/teaser/C.mp4" type="video/mp4">
+                    </video>
+                    <div class="prompt-overlay">A blue airplane roars at high speed over the vast ocean, slices between towering ice glaciers, hurtles through a narrow canyon with cliffs on both sides, and finally streaks into the heart of a bustling city filled with skyscrapers.</div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Case B（同结构，换资源即可） -->
+            <section class="case">
+                <div class="case-head">
+                <div class="case-title">Condition</div>
+                <div class="case-title">Generated Video</div>
+                </div>
+
+                <div class="case-body">
+                <div class="stack4">
+                    <div class="slot slot--side">
+                    <div class="label">Frame 40</div>
+                    <div class="imgbox"><img src="assets_new/teaser/1.png" alt="Frame 0"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 80</div>
+                    <div class="imgbox"><img src="assets_new/teaser/2.png" alt="Frame 40"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 120</div>
+                    <div class="imgbox"><img src="assets_new/teaser/3.png" alt="Frame 80"></div>
+                    </div>
+                    <div class="slot slot--side">
+                    <div class="label">Frame 156</div>
+                    <div class="imgbox"><img src="assets_new/teaser/4.png" alt="Frame 156"></div>
+                    </div>
+                </div>
+
+                    <div class="video-frame">
+                    <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                        <source src="assets_new/teaser/D.mp4" type="video/mp4">
+                    </video>
+                    <div class="prompt-overlay">A blue airplane roars at high speed over the vast ocean, slices between towering ice glaciers, hurtles through a narrow canyon with cliffs on both sides, and finally streaks into the heart of a bustling city filled with skyscrapers.</div>
+                    </div>
+                </div>
+            </section>
+
+            </div>
+
+        
+        </section>
+
+        <section id="showcases-patch" class="gallery-section">
+            <h2>More AnyP2V Showcases</h2>
+            <h3>Here we show our application on any-timestamp patches to video with arbitrary spatial layout frames</h3>
+            
+            <br><br>
+            <!-- row1 -->
+            <div class="new-gallery-row">
+
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/A_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 60</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/A_2.png" alt="Frame 40"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 140</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/A_3.png" alt="Frame 80"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/3con/A.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A red-and-white car drives from a forest road to a seaside highway and finally into a snowy forest.</div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/B_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 40</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/B_2.png" alt="Frame 40"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/B_3.png" alt="Frame 76"></div>
+                        </div>
+
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/3con/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> A continuous high-speed journey. The camera rushes past the first hiker on a frozen lake, then soars over the mountains. It dives down to find the second hiker on a forest trail. Without stopping, the camera then rockets upwards and over another mountain range, finally landing behind the third hiker on a triumphant peak.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <br><br>
+            <!-- row2 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/C_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 80</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/C_2.png" alt="Frame 40"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 156</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/C_3.png" alt="Frame 80"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/3con/C.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">In a single, unbroken shot, the camera starts with a head-on view of a yellow Le Mans prototype race car speeding down a winding, sunlit forest road. The camera tracks it smoothly, and as the car takes a corner, the lush green scenery is replaced by a stark, snow-covered woodland. Continuing to follow the car, the camera pans to a side-profile view, and as the car emerges from the snowy trees, its path opens directly onto a breathtaking coastal highway, with blue ocean waves crashing against the rocky shore.</div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 16</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/D_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 80</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/D_2.png" alt="Frame 76"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 140</div>
+                            <div class="imgbox"><img src="assets_new/Patch/3con/D_3.png" alt="Frame 76"></div>
+                        </div>
+
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/3con/D.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">
+                                Witness the Aston Martin Valkyrie AMR Pro defy all seasons. From serene autumn forests and calm coastlines to snow-covered landscapes, it conquers every terrain. A seamless journey through nature's wonders, powered by pure engineering artistry.
+                        </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+
+            <br><br>
+            <!-- row3 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/A_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/A_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/A.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A kangaroo takes a powerful leap. In a magical mid-air transformation, its form seamlessly morphs into a fluffy white golden retriever. As it descends, the dry field below simultaneously transforms into a lush green lawn, where the dog lands gracefully. A seamless, photorealistic evolution.</div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/B_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/B_2.png" alt="Frame 76"></div>
+                        </div>
+
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A seamless in-motion morph: A cheetah sprints across grass. Its spotted fur blurs, body reshapes, and legs extend into wheels. Mid-run, it transforms into a racing car, now parked in a stadium, with the savannah background dissolving into a racetrack.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <br><br>
+            <!-- row4 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/C_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/C_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/C.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A continuous shot follows a snipe as it takes flight from a shore. In mid-air, the bird and its natural surroundings seamlessly morph. The snipe transforms into a person on a motorcycle, while the coastline evolves into a quaint city street. The shot ends following the motorcycle. Photorealistic.</div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 40</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/F_1.png" alt="Frame 0"></div>
+                        </div>
+
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/F_2.png" alt="Frame 76"></div>
+                        </div>
+
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/F.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A seamless shot pushes forward into the bright halo of a lightbulb. The intense glow dissolves, acting as a transition. The camera emerges from this light into the darkness of a vast cave tunnel, revealing the brightly lit entrance far behind. Cinematic, photorealistic.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <br><br>
+            <!-- row5 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/D_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/D_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/D.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A continuous shot: An elderly man walks right past an old house. As he moves, the house dissolves, morphing into a modern café, and his form shifts to another walker.</div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/E_1.png" alt="Frame 0"></div>
+                        </div>
+
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Patch/2con/E_2.png" alt="Frame 76"></div>
+                        </div>
+
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Patch/2con/E.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> A seamless, in-motion morph. A yellow VW van drives towards the camera, leaving a rocky path. As it transitions onto a paved forest road, its boxy frame fluidly reshapes, the yellow paint melting into vibrant red. The transformation completes as it speeds past, now a sleek Alfa Romeo.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>        
+        </section>
+
+
+        <section id="showcases-image" class="gallery-section">
+            <h2>More AnyI2V Showcases</h2>
+            <h3>Here we show our application on any-timestamp images to video with full images, including I2V, FLF2V and other flexible AnyI2V tasks</h3>
+                <div class="showcase-container">
+
+                    <!-- ======================= B组: 女孩与花 ======================= -->
+                    <div class="showcase-item" style="grid-template-columns: 4fr 5fr 8fr 4fr;">
+                        <!-- 标题区: 注意 grid-column 现在要从第2列开始 -->
+                        <div class="gallery-text" style="grid-column: 2;"><p>Condition</p></div>
+                        <div class="gallery-text" style="grid-column: 3;"><p>Generated Video</p></div>
+                        
+                        <!-- 内容区: 注意 grid-column 现在要从第2列开始 -->
+                        <div style="grid-column: 2;">
+                            <div class="frame-text" style="text-align: center;"><p>Frame 0</p></div>
+                            <div class="gallery-item gallery-item-auto-height" style="aspect-ratio: 310 / 431;">
+                                <img src="assets_new/Image/1con/B_1.png" alt="Frame 1">
+                            </div>
+                        </div>
+                        <div class="gallery-item gallery-item-auto-height" style="grid-column: 3; aspect-ratio: 416 / 576;">
+                            <video class="gallery-video" loop muted autoplay>
+                                <source src="assets_new/Image/1con/B.mp4" type="video/mp4">
+                            </video>
+                            <div class="prompt-overlay" style="font-size: 0.65em;">a young woman with long brown hair, ruffled by the breeze, standing outdoors near a creek. She is holding a bunch of purple flowers, which are gently falling from her grasp, and wearing a dress adorned with floral patterns. The sunlight appears to be shining on her, casting a warm glow on her face and hair. The creek flows slowly in the background, creating a soothing and peaceful atmosphere.</div>
+                        </div>
+                    </div>
+
+                    <!-- ======================= C组: 滑雪与风景 ======================= -->
+                    <div class="showcase-item showcase-item--c">
+                        <!-- 标题区 -->
+                        <div class="gallery-text item-condition"><p>Condition</p></div>
+                        <div class="gallery-text item-video"><p>Generated Video</p></div>
+
+                        <!-- 内容区 -->
+                        <div class="item-condition">
+                            <div class="frame-text" style="text-align: center;"><p>Frame 40</p></div>
+                            <div class="gallery-item gallery-item-auto-height" style="aspect-ratio: 1274 / 916;">
+                                <img src="assets_new/Image/1con/C_1.png" alt="Frame 1">
+                            </div>
+                        </div>
+                        <div class="gallery-item gallery-item-auto-height item-video" style="aspect-ratio: 576 / 416;">
+                            <video class="gallery-video" loop muted autoplay>
+                                <source src="assets_new/Image/1con/C.mp4" type="video/mp4">
+                            </video>
+                            <div class="prompt-overlay" style="font-size: 0.8em;">three people glide down a snowy slope. The camera captures a bird's-eye view of the scene, showing the skiers' figures moving smoothly across the snow-covered terrain. The mountains rise up in the background, their peaks and ridges stretching upwards towards the sky. The skiers are wearing protective gear, including helmets and goggles, and are using ski poles to aid in their descent.</div>
+                        </div>
+                    </div>
+
+                    <!-- ======================= D组: 宇航员 ======================= -->
+                    <div class="showcase-item" style="grid-template-columns: 2.5fr 5fr 11fr 2.5fr;">
+                        <!-- 标题区: 注意 grid-column 现在要从第2列开始 -->
+                        <div class="gallery-text" style="grid-column: 2;"><p>Condition</p></div>
+                        <div class="gallery-text" style="grid-column: 3;"><p>Generated Video</p></div>
+                        <!-- 内容区: 注意 grid-column 现在要从第2列开始 -->
+                        <div style="grid-column: 2;">
+                            <div class="frame-text" style="text-align: center;"><p>Frame 76</p></div>
+                            <div class="gallery-item gallery-item-auto-height" style="aspect-ratio: 358 / 359;">
+                                <img src="assets_new/Image/1con/D_1.png" alt="Frame 1">
+                            </div>
+                        </div>
+                        <div class="gallery-item gallery-item-auto-height" style="grid-column: 3; aspect-ratio: 480 / 480;">
+                            <video class="gallery-video" loop muted autoplay>
+                                <source src="assets_new/Image/1con/D.mp4" type="video/mp4">
+                            </video>
+                            <div class="prompt-overlay" style="font-size: 0.7em;">a person, possibly an astronaut, standing in front of a vibrant and colorful background. The background appears to be a representation of space, with stars, planets, and other celestial bodies. The astronaut is wearing a suit that seems to be technologically advanced, with various lights and details. The suit also appears to have a reflective surface, which is reflecting the colors of the background. As the camera zooms out, the astronaut begins to fly deep into the starry sky, the suit's reflective surface glistening as it moves further away from the colorful background.</div>
+                        </div>
+                    </div>
+
+                </div>
+            
+            <br><br>
+            <!-- row2 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/B_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 40</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/B_2.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/B_3.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/3con/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> A lone tree stands on rocks. The camera zooms, branches glow, morphing to a burning object. Then, the object erupts, turning to a volcano. Seamless transitions.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Case B（同结构，换资源即可） -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <!-- 左：四图等分，总高度=右视频高度 -->
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/C_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 40</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/C_2.png" alt="Frame 40"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/3con/C_3.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                    <!-- 右：视频（决定整行高度） -->
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/3con/C.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A continuous tracking shot follows the jet trail. The camera drifts past, leaving the trail, and glides to the soaring eagle. Moving further, it exits the sky, revealing a white rabbit on green grass, each transition driven by smooth motion.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <br><br>
+            <!-- row3 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/A_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/A_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/A.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A seamless, single-shot camera push travels through a child's open closet. As the camera moves forward, the interior partitions dissolve, revealing a vast city street. The camera emerges into the bustling nightscape, the closet door now a fence overlooking the view.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/B_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/B_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> The camera follows raindrops streaking down a windowpane. As they flow downwards, the drops converge and morph into a school of tiny, silver fish. The glass window dissolves into a clear, underwater stream, where the fish now swim among weeds. Magical, seamless.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <br><br>
+            <!-- row4 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/E_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/E_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/E.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">a young child sitting in the shallow waters of a beach. The child is happily playing in the water, and the camera pans around to capture their joyful expression as they splash and play with the waves. There are droplets of water splashing around them, and the sunlight is reflecting off the water, creating a shimmering effect. In the background, there are rocks and the sea waves crashing, adding to the ambiance of the scene.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/F_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 76</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/F_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/F.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> As the camera pans across the cozy interior space, it gradually zooms in on a warm and inviting coffee cup, sitting on a wooden table amidst the rustic ambiance. The amber-colored pendant lights above cast a soft glow, while the potted plants and textured walls create a serene and welcoming atmosphere. The camera's focus is now on the coffee cup, its contents steaming gently, as the natural light pours in from outside, adding to the cozy ambiance.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <br><br>
+            <!-- row5 -->
+            <div class="new-gallery-row">
+                <!-- Case A -->
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 0</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/C_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 40</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/C_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/C.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A zebra gallops across a green savanna. It leaps powerfully into the air, and in a magical mid-air transformation, its black and white stripes seamlessly morph into the vibrant, colorful patterns of a large, horse-shaped kite floating in a bright blue sky.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="case">
+                    <div class="case-head">
+                    <div class="case-title">Condition</div>
+                    <div class="case-title">Generated Video</div>
+                    </div>
+
+                    <div class="case-body">
+                    <div class="stack4">
+                        <div class="slot slot--side">
+                            <div class="label">Frame 16</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/D_1.png" alt="Frame 0"></div>
+                        </div>
+                        <div class="slot slot--side">
+                            <div class="label">Frame 60</div>
+                            <div class="imgbox"><img src="assets_new/Image/2con/D_2.png" alt="Frame 76"></div>
+                        </div>
+                    </div>
+
+                        <div class="video-frame">
+                        <video class="vc-video" loop muted autoplay playsinline preload="metadata">
+                            <source src="assets_new/Image/2con/D.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"> a white Tesla car accelerates, splashing water as it drives on the surface of a lake. The car is positioned near a shoreline with trees in the background, and the sky above is partly cloudy with the sun setting or rising, casting a golden hue on the scene. The camera follows the car as it gains speed, capturing the water splashing and the car's tires leaving a trail of ripples behind it.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+                                                         
+        </section>
+
+
+        <section id="showcases-video" class="gallery-section">
+            <h2>More AnyV2V Showcases</h2>
+            <h3>Here we show our application on video inpainting, outpainting, transition, extensition and video camera control</h3>
+
+            <span class="prompt-highlight" style="font-size: 1.7em;">Video Inpainting</span>    
+            <!-- row1 -->
+            <div class="gallery-row">
+                <!-- demo1 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/inpainting/A.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">On the left side of the rooftop, facing the camera, stands a tall cartoon bear with round golden fur and a small red shirt. The bear raises both hands high in surrender, eyes wide with comic fear, as the gunman aims at it. Its innocent and goofy expression adds absurd humor to the tense standoff.</div>
+                    </div>               
+                </div> 
+                <!-- demo2 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/inpainting/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">The hitman Léon walks purposefully down a narrow city street, carrying his case. In perfect step beside him, a large, fluffy cartoon bear walks with the same serious expression. The bear is carefully cradling a small green plant in a terracotta flowerpot, mirroring Léon's own famous plant, creating a surreal and heartwarming duo of two unlikely friends on a mission.</div>
+                    </div>               
+                </div> 
+            </div>
+
+            <br>
+            <br>
+            <span class="prompt-highlight" style="font-size: 1.7em;">Video Outpainting</span>    
+            <!-- row1 -->
+            <div class="gallery-row">
+                <!-- demo1 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/outpainting/A.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">
+                            A fantasy snow-covered landscape, majestic snowy mountains in the distance, swirling snowflakes, a silver-haired sorceress in a flowing white cloak holding a glowing staff, dramatic winter sky, ethereal atmosphere, cinematic wide shot.
+                        </div>
+                    </div>               
+                </div> 
+                <!-- demo2 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/outpainting/B.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A desolate plain of cracked, black volcanic rock. In the background, a colossal dormant volcano looms under an apocalyptic orange sky. A surreal, fine ash falls like snow, while the ground is fractured with fissures of faintly glowing magma.</div>
+                    </div>               
+                </div> 
+            </div>
+
+            <br>
+            <br>
+            <span class="prompt-highlight" style="font-size: 1.7em;">Video Camera Control</span>    
+            <p style="font-size: 1.2em; max-width: 80%; margin: 1em auto;">
+                This method simulates camera movements by frame-level progressively shifting or scaling the original video content on a spatiotemporal canvas. It unlocks a range of common camera motions, including zoom in/out and panning left, right, up, or down.
+            </p>
+            <!-- row1 -->
+            <div class="gallery-row">
+                <!-- demo1 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/camera/video1.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">
+                            A handsome man in a tuxedo smiles at a party, holding a glass of champagne. He is surrounded by other guests in a room filled with festive bokeh lights.
+                        </div>
+                    </div>               
+                </div> 
+                <!-- demo2 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 13 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 35 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="--aspect-ratio: 32/9; grid-column: 4 / span 54; grid-row: 7 / span 19;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/camera/video2.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">
+                            A cinematic, romantic scene on the deck of a ship at sunset. A woman with red hair, wearing an elegant blue and white dress with a white lace top, leans against the ship's railing, gazing out at the open sea. A man in a black jacket embraces her from behind, his arms wrapped around her waist, whispering in her ear. The sky is a breathtaking gradient of warm orange and pink, reflecting on the calm water, creating a serene and intimate atmosphere.
+                        </div>
+                    </div>               
+                </div> 
+            </div>
+
+            <br>
+            <br>
+            <span class="prompt-highlight" style="font-size: 1.7em;">Video Extension (Minute-Level Looping Video)</span>    
+
+            <p style="font-size: 1.2em; max-width: 80%; margin: 1em auto;">
+                Our model enables interactive shot extension without cuts, extending short videos to minute-long durations while maintaining visual consistency. For <strong>a seamless loop</strong>, we transition the final generated segment back to the initial clip. 
+                Unlike simple First-Last frame-looping methods that often cause stuttering due to mismatched motion, our approach uses the last clip's motion information to ensure a smooth, consistent, and truly seamless loop.
+            </p>
+            <div style="max-width: 800px; width: 85%; margin: 25px auto; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); border-radius: 5px; overflow: hidden;">
+                <img src="assets_new/Video/extension/video_extension.png" alt="Illustrative image for video extension" style="width: 100%; height: auto; display: block;">
+            </div>
+            <p style="font-size: 1.2em; max-width: 80%; margin: 1em auto;">
+                The diagram above demonstrates how we can extend the narrative from an initial Sora video by interactively providing text prompts. The complete extended looping video is presented below:
+            </p>
+            <!-- row1 -->
+            <div class="supergrid-container">
+                <!-- 标题: 占据 3-10 列 -->
+                <div class="gallery-text" style="grid-column: 3 / span 8;">
+                    <p>Generated Video (>1K frames)</p>
+                </div>
+
+                <!-- 唯一的视频: 占据 3-10 列 -->
+                <div class="gallery-item" style="grid-column: 3 / span 8; --aspect-ratio: 16/9;">
+                    <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/extension/output_video.mp4" type="video/mp4">
+                    </video>
+                    <!-- <div class="prompt-overlay">A fantasy snow-covered landscape...</div> -->
+                </div>
+            </div>
+            <br>
+            <br>
+            <span class="prompt-highlight" style="font-size: 1.7em;">Video Transition</span>
+            <!-- 将sora视频提前 -->
+            <div class="gallery-row">
+                <!-- demo5 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/F_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/F_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/F_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A continuous, high-speed drone shot chases a white off-road vehicle on a sunny dirt track. As it kicks up a thick cloud of dust, the vehicle's form seamlessly morphs within the dust cloud, transforming into a sleek leopard. The camera viewpoint then shifts, becoming a frantic, first-person view as the leopard sprints through a dense, dark jungle.</div>
+                    </div>
+                </div>        
+                <!-- demo6 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/G_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/G_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/G_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A continuous shot from a drone flying to a butterfly.</div>
+                    </div>
+                </div>
+            </div>                 
+            <div class="gallery-row">
+                <!-- demo1 -->                
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/E_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/E_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/E_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay"></div>
+                    </div>
+                </div>                
+                <!-- demo2 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/B_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/B_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/B_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A first-person shot ascends an escalator. At the top, the ceiling opens, revealing an arctic sky. The camera exits, now tracking a woman running across a desolate, snowy landscape.</div>
+                    </div>
+                </div>
+            </div>         
+            <div class="gallery-row">
+                <!-- demo3 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/D_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/D_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/D_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A low-angle tracking shot of a black Lamborghini speeding on a highway. In a seamless, in-motion morph, its angular body fluidly reshapes and recolors, transforming into a sleek, vibrant red Ferrari at high speed.</div>
+                    </div>
+                </div>        
+                <!-- demo4 -->
+                <div class="gallery-60">
+                    <div class="gallery-text" style="grid-column: 9 / span 9; grid-row: 0;">
+                        <p>Source</p>
+                    </div>    
+                    <div class="gallery-text" style="grid-column: 30 / span 18; grid-row: 0;">
+                        <p>Generated Video</p>
+                    </div>                   
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 7/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/A_s1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="gallery-item" style="grid-column: 4/span 18; grid-row: 19/span 12;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/A_s2.mp4" type="video/mp4">
+                        </video>
+                    </div>          
+                    <div class="gallery-item" style="--aspect-ratio: 16/9; grid-column: 22 / span 36; grid-row: 7 / span 24;">
+                        <video class="gallery-video" loop muted autoplay>
+                        <source src="assets_new/Video/transition/A_r.mp4" type="video/mp4">
+                        </video>
+                        <div class="prompt-overlay">A high-speed, first-person motorcycle POV. The camera rushes down a winding country road, capturing the pure sense of speed as the scenery blurs past. The shot is continuous and uninterrupted.</div>
+                    </div>
+                </div>        
+            </div>                                                                                   
+        </section>
+
+
+        <section id="compare" class="gallery-section">
+             <h2>Method Comparison</h2>
+            <div class="video-container-standalone">
+                <video loop muted autoplay>
+                    <source src="assets_new/Comparison/method_comparison.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+ 
+
+    <!-- <br>
+    <br> -->
+    <!-- <section id="references" style="margin-top:50px;">
+    <h2 class="title is-5 has-text-centered">References</h2>
+    <div style="display:flex; justify-content:center;">
+        <ol style="text-align:left; max-width:900px; line-height:1.6;">
+        <li id="ref1">
+            Yoav HaCohen, Nisan Chiprut, Benny Brazowski, Daniel Shalem, Dudu Moshe, Eitan Richardson, 
+            Eran Levin, Guy Shiran, Nir Zabari, Ori Gordon, <em>et al.</em> 
+            <em>LTX-Video: Realtime Video Latent Diffusion</em>.   
+            <a href="https://arxiv.org/abs/2501.00103" target="_blank" style="font-size: 1em;">https://arxiv.org/abs/2501.00103</a>
+        </li>
+
+        <li id="ref2">
+            Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, 
+            Bo Wu, Jianwei Zhang, <em>et al.</em>  
+            <em>HunyuanVideo: A Systematic Framework for Large Video Generative Models</em>.    
+            <a href="https://arxiv.org/abs/2412.03603" target="_blank" style="font-size: 1em;">https://arxiv.org/abs/2412.03603</a>
+        </li>
+
+        <li id="ref3">
+            Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, 
+            Wenyi Hong, Xiaohan Zhang, Guanyu Feng, <em>et al.</em>  
+            <em>CogVideoX: Text-to-Video Diffusion Models with an Expert Transformer</em>.   
+            <a href="https://arxiv.org/abs/2408.06072" target="_blank" style="font-size: 1em;">https://arxiv.org/abs/2408.06072</a>
+        </li>
+
+        <li id="ref4">
+            Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, 
+            Jianxiao Yang, Jianyuan Zeng, Jiayu Wang, <em>et al.</em>  
+            <em>Wan: Open and Advanced Large-Scale Video Generative Models</em>.  
+            <a href="https://arxiv.org/abs/2503.20314" target="_blank" style="font-size: 1em;">https://arxiv.org/abs/2503.20314</a>
+        </li>
+        </ol>
+    </div>
+    </section> -->
+
+    </div>
+
+   <!-- Modal for image enlargement -->
+    <script src="./script.js"></script>
+    </div>
+</body>
+</html>
